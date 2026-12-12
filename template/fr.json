@@ -1,0 +1,23 @@
+{
+	"name": "Français",
+	"ogLocale": "fr_FR",
+	"title": "Une fois de plus - L’ascension de l’AfD/du NSDAP",
+	"shareTitle": "Une fois de plus",
+	"description": "L’ascension du NSDAP/de l’AfD (traduit automatiquement de l’allemand)",
+	"donateText": "Ce texte est le fruit de nombreuses soirées de recherche. S’il vous a fait réfléchir, un petit pourboire me ferait plaisir.",
+	"donateButton": "Laisser un pourboire",
+	"footerDate": "Version du :",
+	"footerAuthor": "Idée, réalisation, texte :",
+	"footerLicense": "Licence :",
+	"footerViews": "Pages vues :",
+	"imprint": "Mentions légales",
+	"translation": {
+		"date": "2026-12-12",
+		"source": "877adbb3e86b",
+		"notice": "Cette traduction du [texte original allemand] a été réalisée automatiquement par une IA et peut contenir des erreurs.",
+		"outdated": "Le texte allemand a été mis à jour depuis.",
+		"footerLabel": "Traduction :",
+		"footerText": "automatique, par IA",
+		"report": "Signaler une erreur"
+	}
+}
