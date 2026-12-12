@@ -1,0 +1,23 @@
+{
+	"name": "English",
+	"ogLocale": "en_US",
+	"title": "Once Again - The Rise of the AfD/NSDAP",
+	"shareTitle": "Once Again",
+	"description": "The rise of the NSDAP/AfD (automatically translated from German)",
+	"donateText": "Many evenings of research went into this text. If it made you think, I would be grateful for a small tip.",
+	"donateButton": "Leave a tip",
+	"footerDate": "As of:",
+	"footerAuthor": "Idea, development, text:",
+	"footerLicense": "License:",
+	"footerViews": "Page views:",
+	"imprint": "Legal notice",
+	"translation": {
+		"date": "2026-12-12",
+		"source": "877adbb3e86b",
+		"notice": "This translation from the [original German text] was done automatically by AI and may contain errors.",
+		"outdated": "The German text has been updated since.",
+		"footerLabel": "Translation:",
+		"footerText": "automatic, by AI",
+		"report": "Report an error"
+	}
+}
