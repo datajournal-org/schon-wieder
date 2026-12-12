@@ -1,0 +1,41 @@
+name: CI
+
+# Pushes to main are tested as well: pages.yaml calls this workflow before every release.
+on:
+   pull_request:
+   workflow_call:
+   workflow_dispatch:
+
+permissions:
+   contents: read
+
+jobs:
+   check:
+      name: Check and test
+      runs-on: macos-latest
+      steps:
+         - name: Checkout repository
+           uses: actions/checkout@v7
+
+         - name: Set up Node
+           uses: actions/setup-node@v7
+           with:
+              node-version: '22'
+              cache: 'npm'
+
+         - name: Install
+           run: npm ci
+
+         - name: Install Playwright browsers
+           run: npx playwright install chromium firefox webkit
+
+         - name: Check formatting, types and run browser tests
+           run: npm run check
+
+         - name: Upload Playwright report on failure
+           if: failure()
+           uses: actions/upload-artifact@v7
+           with:
+              name: playwright-report
+              path: playwright-report/
+              retention-days: 7

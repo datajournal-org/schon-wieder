@@ -8,12 +8,24 @@ on:
    workflow_dispatch:
 
 permissions:
-   contents: write
+   contents: read
+
+# One release at a time, so that an older run cannot overwrite a newer one.
+concurrency:
+   group: pages
+   cancel-in-progress: false
 
 jobs:
-   build:
-      name: Build Pages
+   ci:
+      name: CI
+      uses: ./.github/workflows/ci.yaml
+
+   release:
+      name: Release
+      needs: ci
       runs-on: macos-latest
+      permissions:
+         contents: write
       steps:
          - name: Checkout repository
            uses: actions/checkout@v7
@@ -27,25 +39,8 @@ jobs:
          - name: Install
            run: npm ci
 
-         - name: Check formatting
-           run: npm run check
-
          - name: Build the project
            run: npm run build
-
-         - name: Install Playwright browsers
-           run: npx playwright install chromium firefox webkit
-
-         - name: Run browser tests
-           run: npm test
-
-         - name: Upload Playwright report on failure
-           if: failure()
-           uses: actions/upload-artifact@v7
-           with:
-              name: playwright-report
-              path: playwright-report/
-              retention-days: 7
 
          - name: Release
            env:
