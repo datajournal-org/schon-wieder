@@ -1,7 +1,6 @@
-import { test, expect } from '@playwright/test';
 import { build, flatten } from '../script/build.js';
 import { ORIGINAL, isOutdated, readStrings, readText, urlOf } from '../script/languages.js';
-import { PAGES } from './helpers.js';
+import { PAGES, expect, test } from './helpers.js';
 
 const TRANSLATIONS = PAGES.filter(({ lang }) => lang !== ORIGINAL);
 

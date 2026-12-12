@@ -1,5 +1,13 @@
-import { test, expect } from '@playwright/test';
-import { PAGES, SWITCH, scrollToBottom, scrollToCenter, scrollToTop, stage } from './helpers.js';
+import {
+	PAGES,
+	SWITCH,
+	scrollToBottom,
+	scrollToCenter,
+	scrollToTop,
+	stage,
+	expect,
+	test,
+} from './helpers.js';
 
 test('scroll toggles .neu class as spans cross viewport center', async ({ page }) => {
 	await page.goto('/');

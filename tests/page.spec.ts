@@ -1,5 +1,4 @@
-import { test, expect } from '@playwright/test';
-import { SWITCH, scrollToBottom } from './helpers.js';
+import { SWITCH, scrollToBottom, expect, test } from './helpers.js';
 
 test('page loads and scrolls without script errors', async ({ page }) => {
 	const errors: Error[] = [];

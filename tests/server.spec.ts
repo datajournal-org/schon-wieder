@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from './helpers.js';
 
 test('/ and /index.html serve the same fresh build', async ({ request }) => {
 	const root = await request.get('/');

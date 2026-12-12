@@ -1,5 +1,4 @@
-import { test, expect } from '@playwright/test';
-import { PAGES, SWITCH, scrollToBottom } from './helpers.js';
+import { PAGES, SWITCH, scrollToBottom, expect, test } from './helpers.js';
 
 for (const { lang, path } of PAGES) {
 	test.describe(lang, () => {
