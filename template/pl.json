@@ -1,0 +1,23 @@
+{
+	"name": "Polski",
+	"ogLocale": "pl_PL",
+	"title": "Znowu - Droga AfD/NSDAP do władzy",
+	"shareTitle": "Znowu",
+	"description": "Droga NSDAP/AfD do władzy (przetłumaczone automatycznie z niemieckiego)",
+	"donateText": "Za tym tekstem kryje się wiele wieczorów pracy badawczej. Jeśli skłonił Cię do refleksji, ucieszy mnie mały napiwek.",
+	"donateButton": "Zostaw napiwek",
+	"footerDate": "Stan na:",
+	"footerAuthor": "Pomysł, realizacja, tekst:",
+	"footerLicense": "Licencja:",
+	"footerViews": "Odsłony:",
+	"imprint": "Nota prawna",
+	"translation": {
+		"date": "2026-12-12",
+		"source": "877adbb3e86b",
+		"notice": "To tłumaczenie [oryginalnego tekstu niemieckiego] zostało wykonane automatycznie przez AI i może zawierać błędy.",
+		"outdated": "Tekst niemiecki został od tego czasu zaktualizowany.",
+		"footerLabel": "Tłumaczenie:",
+		"footerText": "automatyczne, przez AI",
+		"report": "Zgłoś błąd"
+	}
+}
