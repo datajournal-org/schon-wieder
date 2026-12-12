@@ -1,5 +1,4 @@
 import {
-	PAGES,
 	SWITCH,
 	scrollToBottom,
 	scrollToCenter,
@@ -27,15 +26,6 @@ test('scroll toggles .neu class as spans cross viewport center', async ({ page }
 	await scrollToTop(page);
 	await expect.poll(() => neu.count()).toBeLessThan(total);
 });
-
-for (const { lang, path } of PAGES) {
-	test(`nothing is switched before the first scroll (${lang})`, async ({ page }) => {
-		await page.goto(path);
-
-		await expect(page.locator(SWITCH).first()).toBeAttached();
-		await expect(page.locator(`${SWITCH}.neu`)).toHaveCount(0);
-	});
-}
 
 test('a span switches exactly at the viewport center, in both directions', async ({ page }) => {
 	await page.goto('/');

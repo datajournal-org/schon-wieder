@@ -1,5 +1,8 @@
 import { defineConfig } from '@playwright/test';
 
+// Tests of the dev server do not depend on the browser, one is enough.
+const SERVER_TESTS = 'server.spec.ts';
+
 export default defineConfig({
 	testDir: './tests',
 	testMatch: '*.spec.ts',
@@ -18,7 +21,7 @@ export default defineConfig({
 	},
 	projects: [
 		{ name: 'chromium', use: { browserName: 'chromium' } },
-		{ name: 'firefox', use: { browserName: 'firefox' } },
-		{ name: 'webkit', use: { browserName: 'webkit' } },
+		{ name: 'firefox', use: { browserName: 'firefox' }, testIgnore: SERVER_TESTS },
+		{ name: 'webkit', use: { browserName: 'webkit' }, testIgnore: SERVER_TESTS },
 	],
 });

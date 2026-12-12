@@ -1,4 +1,5 @@
-import { expect, test } from './helpers.js';
+import { ORIGINAL } from '../script/languages.js';
+import { PAGES, expect, test } from './helpers.js';
 
 test('/ and /index.html serve the same fresh build', async ({ request }) => {
 	const root = await request.get('/');
@@ -23,6 +24,15 @@ test('static assets are served from docs/', async ({ request }) => {
 	const meta = await request.get('/meta.json');
 	expect(meta.status()).toBe(200);
 	expect(await meta.json()).toMatchObject({ title: 'Schon wieder', preview: 'preview.png' });
+});
+
+test('translations redirect to their path with a trailing slash', async ({ request }) => {
+	for (const { lang, path } of PAGES.filter(({ lang }) => lang !== ORIGINAL)) {
+		const response = await request.get(`/${lang}`, { maxRedirects: 0 });
+		expect(response.status()).toBe(302);
+		expect(response.headers().location).toBe(path);
+		expect((await request.get(path)).status()).toBe(200);
+	}
 });
 
 test('unknown paths answer with 404', async ({ request }) => {
