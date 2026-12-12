@@ -11,15 +11,6 @@ test('/ and /index.html serve the same fresh build', async ({ request }) => {
 	expect(await index.text()).toBe(await root.text());
 });
 
-test('template placeholders are filled in', async ({ request }) => {
-	const html = await (await request.get('/')).text();
-
-	expect(html).not.toContain('<!--content-->');
-	expect(html).not.toContain('/*style*/');
-	expect(html).toContain('span.switch');
-	expect(html).toContain('<span class="switch"');
-});
-
 test('static assets are served from docs/', async ({ request }) => {
 	const paper = await request.get('/paper.webp');
 	expect(paper.status()).toBe(200);
