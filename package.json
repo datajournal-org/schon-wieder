@@ -9,8 +9,9 @@
 	"private": true,
 	"scripts": {
 		"build": "tsx script/build.ts",
-		"check": "prettier -c .",
+		"check": "npm run format:check && npm run test",
 		"dev": "tsx watch --clear-screen=false script/dev.ts",
+		"format:check": "prettier -c .",
 		"format": "prettier -w .",
 		"test": "playwright test",
 		"upgrade": "npm-check-updates -u --peer && npm install && npm audit fix"
