@@ -1,4 +1,8 @@
 import type { Locator, Page } from '@playwright/test';
+import { languages, pathOf } from '../script/languages.js';
+
+/** Every published language with its path on the dev server. */
+export const PAGES = languages().map((lang) => ({ lang, path: `/${pathOf(lang)}` }));
 
 export const SWITCH = '.content span.switch';
 
