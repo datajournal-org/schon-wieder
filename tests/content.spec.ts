@@ -35,8 +35,12 @@ for (const { lang, path } of PAGES) {
 		test('old variants tell the story of the NSDAP, new ones that of the AfD', async ({
 			page,
 		}) => {
-			const alt = await page.locator(`${SWITCH} > span:first-child`).allTextContents();
-			const neu = await page.locator(`${SWITCH} > span:last-child`).allTextContents();
+			const alt = (await page.locator(`${SWITCH} > span:first-child`).allTextContents()).join(
+				' ',
+			);
+			const neu = (await page.locator(`${SWITCH} > span:last-child`).allTextContents()).join(
+				' ',
+			);
 
 			expect(alt).toContain('NSDAP');
 			expect(alt).not.toContain('AfD');
@@ -45,10 +49,11 @@ for (const { lang, path } of PAGES) {
 		});
 
 		test('headline reads NSDAP first and AfD after scrolling', async ({ page }) => {
-			const span = page.locator(`.content h1 ${SWITCH.replace('.content ', '')}`);
+			// In some languages the article switches as well, the party always comes last.
+			const span = page.locator(`.content h1 ${SWITCH.replace('.content ', '')}`).last();
 
-			await expect(span.locator('> span').first()).toHaveText('NSDAP');
-			await expect(span.locator('> span').last()).toHaveText('AfD');
+			await expect(span.locator('> span').first()).toContainText('NSDAP');
+			await expect(span.locator('> span').last()).toContainText('AfD');
 			await expect(span).not.toHaveClass(/neu/);
 
 			await scrollToBottom(page);

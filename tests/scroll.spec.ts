@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { SWITCH, scrollToBottom, scrollToCenter, scrollToTop, stage } from './helpers.js';
+import { PAGES, SWITCH, scrollToBottom, scrollToCenter, scrollToTop, stage } from './helpers.js';
 
 test('scroll toggles .neu class as spans cross viewport center', async ({ page }) => {
 	await page.goto('/');
@@ -20,12 +20,14 @@ test('scroll toggles .neu class as spans cross viewport center', async ({ page }
 	await expect.poll(() => neu.count()).toBeLessThan(total);
 });
 
-test('nothing is switched before the first scroll', async ({ page }) => {
-	await page.goto('/');
+for (const { lang, path } of PAGES) {
+	test(`nothing is switched before the first scroll (${lang})`, async ({ page }) => {
+		await page.goto(path);
 
-	await expect(page.locator(SWITCH).first()).toBeAttached();
-	await expect(page.locator(`${SWITCH}.neu`)).toHaveCount(0);
-});
+		await expect(page.locator(SWITCH).first()).toBeAttached();
+		await expect(page.locator(`${SWITCH}.neu`)).toHaveCount(0);
+	});
+}
 
 test('a span switches exactly at the viewport center, in both directions', async ({ page }) => {
 	await page.goto('/');
