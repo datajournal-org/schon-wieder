@@ -1,0 +1,23 @@
+{
+	"name": "Dansk",
+	"ogLocale": "da_DK",
+	"title": "Nu igen - AfD’s/NSDAP’s fremmarch",
+	"shareTitle": "Nu igen",
+	"description": "NSDAP’s/AfD’s fremmarch (automatisk oversat fra tysk)",
+	"donateText": "Der ligger mange aftners research bag denne tekst. Hvis den har fået dig til at tænke, vil jeg blive glad for lidt drikkepenge.",
+	"donateButton": "Giv drikkepenge",
+	"footerDate": "Version fra:",
+	"footerAuthor": "Idé, udførelse, tekst:",
+	"footerLicense": "Licens:",
+	"footerViews": "Sidevisninger:",
+	"imprint": "Kolofon",
+	"translation": {
+		"date": "2026-12-12",
+		"source": "877adbb3e86b",
+		"notice": "Denne oversættelse af [den tyske originaltekst] er lavet automatisk af AI og kan indeholde fejl.",
+		"outdated": "Den tyske tekst er siden blevet opdateret.",
+		"footerLabel": "Oversættelse:",
+		"footerText": "automatisk, af AI",
+		"report": "Meld en fejl"
+	}
+}
