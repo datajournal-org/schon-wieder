@@ -1,6 +1,7 @@
 
 docs/index.html
 docs/*.md
+docs/*/
 node_modules
 playwright-report
 test-results

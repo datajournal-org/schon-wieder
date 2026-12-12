@@ -1,10 +1,13 @@
 <!doctype html>
 
-<html lang="de">
+<html lang="{{lang}}">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-		<title>Schon wieder - Der Aufstieg der AfD/NSDAP</title>
+		<title>{{title}}</title>
+		<meta name="description" content="{{description}}" />
+		<link rel="canonical" href="{{url}}" />
+		<!--alternates-->
 		<link
 			rel="apple-touch-icon"
 			sizes="180x180"
@@ -19,12 +22,14 @@
 		<link rel="stylesheet" href="https://datajournal.org/assets/styles/default.css" />
 
 		<meta property="og:type" content="article" />
-		<meta property="og:title" content="Schon wieder" />
-		<meta property="og:description" content="Der Aufstieg der NSDAP/AfD" />
+		<meta property="og:url" content="{{url}}" />
+		<meta property="og:locale" content="{{ogLocale}}" />
+		<meta property="og:title" content="{{shareTitle}}" />
+		<meta property="og:description" content="{{description}}" />
 		<meta property="og:image" content="https://datajournal.org/schon-wieder/preview.png" />
 
-		<meta name="twitter:title" content="Schon wieder" />
-		<meta name="twitter:description" content="Der Aufstieg der NSDAP/AfD" />
+		<meta name="twitter:title" content="{{shareTitle}}" />
+		<meta name="twitter:description" content="{{description}}" />
 		<meta name="twitter:image" content="https://datajournal.org/schon-wieder/preview.png" />
 		<meta name="twitter:card" content="summary_large_image" />
 		<style>
@@ -78,33 +83,51 @@
 
 	<body>
 		<div class="white"></div>
+		<header class="top">
+			<!--notice-->
+			<button
+				type="button"
+				popovertarget="languages"
+				lang="en"
+				title="Language"
+				aria-label="Language"
+			>
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<circle cx="12" cy="12" r="9.5" />
+					<ellipse cx="12" cy="12" rx="4.2" ry="9.5" />
+					<path d="M3.5 8h17M3.5 16h17" />
+				</svg>
+			</button>
+			<nav id="languages" popover aria-label="Language">
+				<!--languages-->
+			</nav>
+		</header>
 		<div class="content">
 			<!--content-->
 		</div>
 		<section class="donate">
 			<div class="card">
-				<p>
-					In diesem Text stecken viele Abende Recherche. Wenn er dich zum Nachdenken angeregt
-					hat, würde ich mich über ein kleines Trinkgeld freuen.
-				</p>
+				<p>{{donateText}}</p>
 				<a
 					class="tip"
 					href="https://donate.stripe.com/00w6oJ3EMfca6J35Jb1ck00?client_reference_id=schon-wieder"
 					target="_blank"
 					rel="noopener noreferrer"
-					>Trinkgeld hinterlassen</a
+					>{{donateButton}}</a
 				>
 			</div>
 		</section>
 		<footer>
 			<dl>
-				<dt>Stand:</dt>
+				<dt>{{footerDate}}</dt>
 				<dd>2025-02-20</dd>
 
-				<dt>Idee, Umsetzung, Text:</dt>
+				<dt>{{footerAuthor}}</dt>
 				<dd><a href="https://michael-kreil.de/">Michael Kreil</a></dd>
 
-				<dt>Lizenz:</dt>
+				<!--translation-->
+
+				<dt>{{footerLicense}}</dt>
 				<dd>
 					<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
 					<a href="https://datajournal.org">datajournal.org</a>
@@ -113,7 +136,7 @@
 				<dt>Code:</dt>
 				<dd><a href="https://github.com/datajournal-org/schon-wieder">GitHub</a></dd>
 
-				<dt>Page Views:</dt>
+				<dt>{{footerViews}}</dt>
 				<dd>2'714'722 (2026-05-01)</dd>
 			</dl>
 			<nav>
@@ -124,7 +147,7 @@
 							DataJournal.org</a
 						>
 					</li>
-					<li><a href="https://datajournal.org/impressum">Impressum</a></li>
+					<li><a href="https://datajournal.org/impressum">{{imprint}}</a></li>
 				</ul>
 			</nav>
 		</footer>

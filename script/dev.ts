@@ -1,6 +1,7 @@
 import express, { type Response } from 'express';
 import { watch } from 'node:fs';
-import { build, docsDir, templateDir } from './build.js';
+import { build, docsDir } from './build.js';
+import { ORIGINAL, languages, templateDir } from './languages.js';
 
 const PORT = Number(process.env.PORT ?? 8080);
 
@@ -62,10 +63,10 @@ function errorPage(error: unknown): string {
 ${reloadScript}`;
 }
 
-function sendPage(_request: express.Request, response: Response): void {
+function sendPage(lang: string, response: Response): void {
 	response.set('Cache-Control', 'no-store');
 	try {
-		const { html } = build();
+		const { html } = build(lang);
 		response.send(html.replace('</body>', `${reloadScript}</body>`));
 	} catch (error) {
 		console.error(error);
@@ -73,8 +74,15 @@ function sendPage(_request: express.Request, response: Response): void {
 	}
 }
 
-app.get('/', sendPage);
-app.get('/index.html', sendPage);
+app.get(['/', '/index.html'], (_request, response) => sendPage(ORIGINAL, response));
+
+// Wie auf datajournal.org: /en leitet auf /en/ um, /en/ liefert die Übersetzung.
+app.get(['/:lang', '/:lang/index.html'], (request, response, next) => {
+	const { lang } = request.params;
+	if (lang === ORIGINAL || !languages().includes(lang)) return next();
+	if (request.path === `/${lang}`) return response.redirect(`/${lang}/`);
+	sendPage(lang, response);
+});
 
 app.get('/__reload', (request, response) => {
 	response.set({

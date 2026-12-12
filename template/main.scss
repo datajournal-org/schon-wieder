@@ -6,7 +6,7 @@ body {
 	line-height: 1.5;
 	margin: 0;
 	background-color: #fff;
-	background-image: url('paper.webp');
+	background-image: url('{{base}}paper.webp');
 	background-repeat: repeat;
 	background-size: 512px;
 	overflow-x: hidden;
@@ -42,6 +42,74 @@ body {
 	z-index: -1;
 	border-bottom: solid 1px rgba(0, 0, 0, 0.3);
 	opacity: var(--stage, 1);
+}
+
+// Sits on the top edge and scrolls away with the page. It is taken out of the
+// flow because the headline has to start exactly at the centre line.
+.top {
+	position: absolute;
+	inset: 0 0 auto;
+	z-index: 1;
+	display: flex;
+	justify-content: flex-end;
+	align-items: flex-start;
+	font-size: 0.75rem;
+	line-height: 1.4;
+
+	.notice {
+		flex: 1;
+		margin: 0;
+		padding: 0.6rem 0 0 1rem;
+		color: #666;
+	}
+
+	button {
+		flex: none;
+		padding: 0.5rem 1rem;
+		border: 0;
+		background: none;
+		color: #666;
+		cursor: pointer;
+
+		svg {
+			display: block;
+			width: 20px;
+			height: 20px;
+			fill: none;
+			stroke: currentColor;
+			stroke-width: 1.5;
+		}
+
+		&:hover {
+			color: #000;
+		}
+	}
+
+	nav {
+		position: absolute;
+		inset: 2.4rem 0.5rem auto auto;
+		margin: 0;
+		padding: 0.3rem 0;
+		border: 1px solid rgba(0, 0, 0, 0.2);
+		border-radius: 6px;
+		background-color: #fff;
+		font-size: 0.85rem;
+
+		a {
+			display: block;
+			padding: 0.4rem 1.2rem;
+			text-decoration: none;
+
+			&:hover,
+			&:focus-visible {
+				background-color: #f3ece2;
+			}
+
+			&[aria-current] {
+				font-weight: bold;
+			}
+		}
+	}
 }
 
 .content {
