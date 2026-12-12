@@ -1,0 +1,23 @@
+{
+	"name": "Italiano",
+	"ogLocale": "it_IT",
+	"title": "Ancora una volta - L’ascesa dell’AfD/della NSDAP",
+	"shareTitle": "Ancora una volta",
+	"description": "L’ascesa della NSDAP/dell’AfD (tradotto automaticamente dal tedesco)",
+	"donateText": "Dietro questo testo ci sono molte serate di ricerca. Se ti ha fatto riflettere, una piccola mancia mi farebbe piacere.",
+	"donateButton": "Lascia una mancia",
+	"footerDate": "Versione del:",
+	"footerAuthor": "Idea, realizzazione, testo:",
+	"footerLicense": "Licenza:",
+	"footerViews": "Visualizzazioni:",
+	"imprint": "Note legali",
+	"translation": {
+		"date": "2026-12-12",
+		"source": "877adbb3e86b",
+		"notice": "Questa traduzione del [testo originale tedesco] è stata realizzata automaticamente da un’IA e può contenere errori.",
+		"outdated": "Nel frattempo il testo tedesco è stato aggiornato.",
+		"footerLabel": "Traduzione:",
+		"footerText": "automatica, tramite IA",
+		"report": "Segnala un errore"
+	}
+}
