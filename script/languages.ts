@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const templateDir = join(import.meta.dirname, '..', 'template');
+export const docsDir = join(import.meta.dirname, '..', 'docs');
 
 const SITE_URL = 'https://datajournal.org/schon-wieder/';
 
@@ -34,7 +35,9 @@ export interface Strings {
 	description: string;
 	donateText: string;
 	donateButton: string;
-	footerDate: string;
+	footerPublished: string;
+	footerExpanded: string;
+	footerChanges: string;
 	footerAuthor: string;
 	footerLicense: string;
 	footerViews: string;
@@ -72,6 +75,23 @@ export function sourceHash(): string {
 export function isOutdated(lang: string): boolean {
 	const { translation } = readStrings(lang);
 	return translation !== undefined && translation.source !== sourceHash();
+}
+
+/** Tag der Erstveröffentlichung, JJJJ-MM-TT. */
+export function publishedDate(): string {
+	return JSON.parse(readFileSync(join(docsDir, 'meta.json'), 'utf8')).published;
+}
+
+/** Tag der jüngsten Ergänzung laut den data-added-Vermerken im deutschen Text, JJJJ-MM-TT. */
+export function expandedDate(text: string = readText(ORIGINAL)): string {
+	const dates = [...text.matchAll(/data-added="(.*?)"/g)].map(([, label]) => {
+		const date = label.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+		if (!date) throw new Error(`data-added="${label}" must end with a date like 31.7.2026`);
+		const [, day, month, year] = date;
+		return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+	});
+	// JJJJ-MM-TT sortiert sich als Text in zeitlicher Reihenfolge.
+	return dates.sort().at(-1) ?? publishedDate();
 }
 
 /** Pfad relativ zum Projektverzeichnis: '' für das Original, sonst z.B. 'en/'. */

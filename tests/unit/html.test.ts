@@ -1,7 +1,15 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { build } from '../../script/build.js';
-import { ORIGINAL, languages, pathOf, readStrings, urlOf } from '../../script/languages.js';
+import {
+	ORIGINAL,
+	expandedDate,
+	languages,
+	pathOf,
+	publishedDate,
+	readStrings,
+	urlOf,
+} from '../../script/languages.js';
 
 // Checks on the generated HTML that need no browser. Everything that depends on
 // rendering, scrolling or clicking is tested with Playwright in tests/*.spec.ts.
@@ -15,6 +23,18 @@ test('the original stays at the root', () => {
 	assert.equal(LANGUAGES[0], 'de');
 	assert.equal(pathOf('de'), '');
 	assert.equal(urlOf('de'), 'https://datajournal.org/schon-wieder/');
+});
+
+test('the latest added section sets the date of the last expansion', () => {
+	const text = ['Erweitert am 31.7.2026', 'Hinzugefügt am 12.12.2026', 'Hinzugefügt am 2.5.2026']
+		.map((label) => `<section class="added" data-added="${label}"></section>`)
+		.join('\n');
+	assert.equal(expandedDate(text), '2026-12-12');
+	assert.equal(expandedDate('<p></p>'), publishedDate());
+	assert.throws(
+		() => expandedDate('<section data-added="Neu"></section>'),
+		/must end with a date/,
+	);
 });
 
 for (const lang of LANGUAGES) {
@@ -127,6 +147,17 @@ for (const lang of LANGUAGES) {
 			assert.equal(new URL(url, urlOf(lang)).href, `${urlOf(ORIGINAL)}paper.webp`);
 		});
 
+		test('footer and head name the dates of publication and last expansion', () => {
+			const { footerPublished, footerExpanded, footerChanges } = readStrings(lang);
+			const footer = between(html, '<footer>', '</footer>')
+				.replace(/<[^>]*>/g, '')
+				.replace(/\s+/g, ' ');
+			assert.ok(footer.includes(`${footerPublished} ${publishedDate()}`));
+			assert.ok(footer.includes(`${footerExpanded} ${expandedDate()} (${footerChanges})`));
+			assert.ok(html.includes(`"article:published_time" content="${publishedDate()}"`));
+			assert.ok(html.includes(`"article:modified_time" content="${expandedDate()}"`));
+		});
+
 		test('donation link and footer are complete', () => {
 			const tip = html.match(/<a\s+class="tip"[^>]*>/)![0];
 			assert.match(tip, /href="https:\/\/donate\.stripe\.com\/.+schon-wieder"/);
@@ -138,6 +169,7 @@ for (const lang of LANGUAGES) {
 				'https://michael-kreil.de/',
 				'https://creativecommons.org/licenses/by/4.0/',
 				'https://github.com/datajournal-org/schon-wieder',
+				'https://github.com/datajournal-org/schon-wieder/commits/main/template/de.html',
 				'https://datajournal.org/impressum',
 			]) {
 				assert.ok(links.includes(href), `missing: ${href}`);

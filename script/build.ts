@@ -5,9 +5,12 @@ import { fileURLToPath } from 'node:url';
 import { NodeHtmlMarkdown } from 'node-html-markdown';
 import {
 	ORIGINAL,
+	docsDir,
+	expandedDate,
 	isOutdated,
 	languages,
 	pathOf,
+	publishedDate,
 	readStrings,
 	readText,
 	sourceHash,
@@ -16,8 +19,6 @@ import {
 } from './languages.js';
 
 const SWITCH = /\[(.*?)\/(.*?)\]/gs;
-
-export const docsDir = join(import.meta.dirname, '..', 'docs');
 
 export function build(lang: string = ORIGINAL): { alt: string; neu: string; html: string } {
 	const content = readText(lang);
@@ -47,7 +48,14 @@ export function build(lang: string = ORIGINAL): { alt: string; neu: string; html
 	return { alt, neu, html };
 
 	function fillPlaceholders(template: string): string {
-		const values: Record<string, unknown> = { ...strings, lang, base, url: urlOf(lang) };
+		const values: Record<string, unknown> = {
+			...strings,
+			lang,
+			base,
+			url: urlOf(lang),
+			published: publishedDate(),
+			expanded: expandedDate(),
+		};
 		return template.replace(/\{\{(\w+)\}\}/g, (_, key: string) => {
 			const value = values[key];
 			if (typeof value !== 'string')

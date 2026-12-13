@@ -1,7 +1,7 @@
 import express, { type Response } from 'express';
 import { watch } from 'node:fs';
-import { build, docsDir } from './build.js';
-import { ORIGINAL, languages, templateDir } from './languages.js';
+import { build } from './build.js';
+import { ORIGINAL, docsDir, languages, templateDir } from './languages.js';
 
 const PORT = Number(process.env.PORT ?? 8080);
 

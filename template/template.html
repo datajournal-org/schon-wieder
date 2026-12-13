@@ -26,6 +26,8 @@
 		<meta property="og:locale" content="{{ogLocale}}" />
 		<meta property="og:title" content="{{shareTitle}}" />
 		<meta property="og:description" content="{{description}}" />
+		<meta property="article:published_time" content="{{published}}" />
+		<meta property="article:modified_time" content="{{expanded}}" />
 		<meta property="og:image" content="https://datajournal.org/schon-wieder/preview.png" />
 
 		<meta name="twitter:title" content="{{shareTitle}}" />
@@ -119,8 +121,16 @@
 		</section>
 		<footer>
 			<dl>
-				<dt>{{footerDate}}</dt>
-				<dd>2025-02-20</dd>
+				<dt>{{footerPublished}}</dt>
+				<dd>{{published}}</dd>
+
+				<dt>{{footerExpanded}}</dt>
+				<dd>
+					{{expanded}} (<a
+						href="https://github.com/datajournal-org/schon-wieder/commits/main/template/de.html"
+						>{{footerChanges}}</a
+					>)
+				</dd>
 
 				<dt>{{footerAuthor}}</dt>
 				<dd><a href="https://michael-kreil.de/">Michael Kreil</a></dd>
