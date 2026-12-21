@@ -37,7 +37,7 @@
 	},
 	"dependencies": {
 		"node-html-markdown": "^2.0.0",
-		"sass": "^1.109.0"
+		"sass": "^2.1.0"
 	},
 	"allowScripts": {
 		"@parcel/watcher": true,
